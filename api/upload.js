@@ -1,5 +1,5 @@
 import { put } from '@vercel/blob';
-import { verifyAdminToken, getClientIp, checkRateLimit } from './_auth_util.js';
+import { verifyAdminToken, getClientIp, checkRateLimit, setCorsHeaders } from './_auth_util.js';
 
 export const config = {
   api: {
@@ -9,9 +9,7 @@ export const config = {
 
 export default async function handler(req, res) {
   // CORS & Security headers
-  res.setHeader('Access-Control-Allow-Origin', '*');
-  res.setHeader('Access-Control-Allow-Methods', 'POST, OPTIONS');
-  res.setHeader('Access-Control-Allow-Headers', 'Content-Type, Authorization, x-admin-token');
+  setCorsHeaders(req, res, 'POST, OPTIONS', 'Content-Type, Authorization, x-admin-token');
 
   if (req.method === 'OPTIONS') {
     return res.status(200).end();

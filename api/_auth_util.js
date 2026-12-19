@@ -7,6 +7,36 @@ const ADMIN_PASSCODE = process.env.ADMIN_PASSCODE || 'Allawi@91';
 const failedAttempts = new Map(); // ip -> { count, resetAt }
 const requestCounts = new Map();  // ip -> { count, resetAt }
 
+const ALLOWED_ORIGINS = new Set([
+  'https://www.iraqifps.org',
+  'https://iraqifps.org',
+  'https://ifps-iraq.vercel.app',
+]);
+
+export function setCorsHeaders(
+  req,
+  res,
+  allowedMethods = 'GET, POST, PUT, OPTIONS',
+  allowedHeaders = 'Content-Type, Authorization, x-admin-token'
+) {
+  const origin = req.headers?.origin;
+  const isDev = process.env.VERCEL_ENV && process.env.VERCEL_ENV !== 'production';
+  const isLocalDevOrigin =
+    !process.env.VERCEL_ENV || isDev
+      ? typeof origin === 'string' && /^http:\/\/(localhost|127\.0\.0\.1)(:\d+)?$/.test(origin)
+      : false;
+
+  if (origin && (ALLOWED_ORIGINS.has(origin) || isLocalDevOrigin)) {
+    res.setHeader('Access-Control-Allow-Origin', origin);
+    res.setHeader('Vary', 'Origin');
+  } else {
+    res.setHeader('Vary', 'Origin');
+  }
+
+  res.setHeader('Access-Control-Allow-Methods', allowedMethods);
+  res.setHeader('Access-Control-Allow-Headers', allowedHeaders);
+}
+
 export function getClientIp(req) {
   return (
     req.headers['x-forwarded-for']?.split(',')[0]?.trim() ||

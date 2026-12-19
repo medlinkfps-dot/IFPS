@@ -6,6 +6,7 @@ import {
   getClientIp,
   checkRateLimit,
   verifyAdminToken,
+  setCorsHeaders,
 } from './_auth_util.js';
 
 let lastSavedPayload = null;
@@ -13,9 +14,7 @@ let lastSavedTimestamp = 0;
 
 export default async function handler(req, res) {
   // CORS & Security headers
-  res.setHeader('Access-Control-Allow-Origin', '*');
-  res.setHeader('Access-Control-Allow-Methods', 'GET, POST, PUT, OPTIONS');
-  res.setHeader('Access-Control-Allow-Headers', 'Content-Type, Authorization, x-admin-token');
+  setCorsHeaders(req, res, 'GET, POST, PUT, OPTIONS', 'Content-Type, Authorization, x-admin-token');
 
   if (req.method === 'OPTIONS') {
     return res.status(200).end();

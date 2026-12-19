@@ -1,11 +1,9 @@
 import { get, put } from '@vercel/blob';
-import { getClientIp, checkRateLimit } from './_auth_util.js';
+import { getClientIp, checkRateLimit, setCorsHeaders } from './_auth_util.js';
 
 export default async function handler(req, res) {
   // CORS & Security headers
-  res.setHeader('Access-Control-Allow-Origin', '*');
-  res.setHeader('Access-Control-Allow-Methods', 'POST, OPTIONS');
-  res.setHeader('Access-Control-Allow-Headers', 'Content-Type');
+  setCorsHeaders(req, res, 'POST, OPTIONS', 'Content-Type');
 
   if (req.method === 'OPTIONS') {
     return res.status(200).end();
