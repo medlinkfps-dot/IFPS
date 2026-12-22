@@ -14,12 +14,21 @@ import {
   Award,
   Users,
   PhoneCall,
-  Info
+  Info,
+  Sun,
+  Moon,
+  BadgeCheck
 } from 'lucide-react';
 import { getNavigationItems, getSettings, getInitialSettingsSnapshot } from '../../lib/db';
 import { INITIAL_NAVIGATION } from '../../lib/mockData';
 import { NavigationItem, SiteSetting } from '../../types';
 import { useAuth } from '../../lib/auth';
+import type { PublicThemeMode } from './PublicLayout';
+
+interface NavbarProps {
+  themeMode?: PublicThemeMode;
+  onToggleTheme?: () => void;
+}
 
 const NAV_ICONS: Record<string, React.ReactNode> = {
   '/': <Home className="w-4 h-4" />,
@@ -33,7 +42,8 @@ const NAV_ICONS: Record<string, React.ReactNode> = {
   '/contact': <PhoneCall className="w-4 h-4" />,
 };
 
-export const Navbar: React.FC = () => {
+export const Navbar: React.FC<NavbarProps> = ({ themeMode = 'dark', onToggleTheme }) => {
+  const isLight = themeMode === 'light';
   const [navItems, setNavItems] = useState<NavigationItem[]>(() =>
     INITIAL_NAVIGATION.filter((item) => item.is_active && item.path !== '/opportunities')
   );
@@ -71,9 +81,10 @@ export const Navbar: React.FC = () => {
 
   useEffect(() => {
     const handleScroll = () => {
-      setIsScrolled(window.scrollY > 15);
+      const scrolled = window.scrollY > 15;
+      setIsScrolled((prev) => (prev === scrolled ? prev : scrolled));
     };
-    window.addEventListener('scroll', handleScroll);
+    window.addEventListener('scroll', handleScroll, { passive: true });
     return () => window.removeEventListener('scroll', handleScroll);
   }, []);
 
@@ -85,6 +96,41 @@ export const Navbar: React.FC = () => {
   const siteName = settings['site_name']?.value_ar || 'جمعية أطباء الأسرة العراقية';
   const siteNameEn = settings['site_name']?.value_en || 'Iraqi Family Physicians Society';
   const logoUrl = settings['official_logo_url']?.value_ar || '/fps.png';
+
+  const renderComingSoonItem = (mobile = false) => (
+    <div
+      key="society-id-coming-soon"
+      aria-disabled="true"
+      className={
+        mobile
+          ? `flex items-center justify-between px-4 py-3 rounded-2xl text-sm font-bold cursor-not-allowed opacity-75 ${
+              isLight ? 'text-slate-500 bg-slate-100/60' : 'text-slate-300 bg-white/5'
+            }`
+          : `inline-flex items-center gap-1.5 px-2.5 py-2 text-xs xl:text-sm font-semibold rounded-xl cursor-not-allowed opacity-80 select-none ${
+              isLight ? 'text-slate-500' : 'text-slate-300'
+            }`
+      }
+      title="قريباً — هوية الجمعية الرقمية"
+    >
+      <div className={mobile ? 'flex items-center gap-3' : 'flex items-center gap-1.5'}>
+        {mobile && (
+          <span className={isLight ? 'text-slate-400' : 'text-teal-300/70'}>
+            <BadgeCheck className="w-4 h-4" />
+          </span>
+        )}
+        <span>هوية الجمعية</span>
+      </div>
+      <span
+        className={`text-[10px] font-extrabold px-2 py-0.5 rounded-full border ${
+          isLight
+            ? 'bg-amber-100 text-amber-800 border-amber-300'
+            : 'bg-amber-400/15 text-amber-300 border-amber-400/35'
+        }`}
+      >
+        قريباً
+      </span>
+    </div>
+  );
 
   return (
     <header className="sticky top-0 sm:top-3 z-50 transition-all duration-300 sm:px-4 lg:px-6">
@@ -104,7 +150,7 @@ export const Navbar: React.FC = () => {
               className="flex items-center gap-3 group focus:outline-none focus:ring-2 focus:ring-teal-400 rounded-2xl p-1 -m-1"
               aria-label={`الرئيسية - ${siteName}`}
             >
-              <div className="keep-solid-white relative w-11 h-11 sm:w-12 sm:h-12 shrink-0 flex items-center justify-center rounded-2xl bg-white/95 border border-white/50 p-1 shadow-md transition-transform duration-300 group-hover:scale-105">
+              <div className="relative w-11 h-11 sm:w-12 sm:h-12 shrink-0 flex items-center justify-center transition-transform duration-300 group-hover:scale-105">
                 <img 
                   src={logoUrl} 
                   alt={siteName} 
@@ -112,10 +158,10 @@ export const Navbar: React.FC = () => {
                 />
               </div>
               <div className="flex flex-col">
-                <span className="font-extrabold text-white text-sm sm:text-base leading-tight tracking-tight">
+                <span className={`font-extrabold text-sm sm:text-base leading-tight tracking-tight ${isLight ? 'text-navy-900' : 'text-white'}`}>
                   {siteName}
                 </span>
-                <span className="text-[10px] sm:text-[11px] text-teal-200/85 font-sans tracking-wide font-medium">
+                <span className={`text-[10px] sm:text-[11px] font-sans tracking-wide font-medium ${isLight ? 'text-medical-700' : 'text-teal-200/85'}`}>
                   {siteNameEn}
                 </span>
               </div>
@@ -127,51 +173,102 @@ export const Navbar: React.FC = () => {
                 const isActive = location.pathname === item.path || 
                   (item.path !== '/' && location.pathname.startsWith(item.path));
                 
-                return item.is_external ? (
-                  <a
-                    key={item.id}
-                    href={item.path}
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    className="flex items-center gap-1 px-3 py-2 text-xs xl:text-sm font-semibold text-slate-200 hover:text-white hover:bg-white/10 rounded-xl transition-all"
-                  >
-                    <span>{item.label_ar}</span>
-                    <ExternalLink className="w-3 h-3 text-teal-300" />
-                  </a>
-                ) : (
-                  <Link
-                    key={item.id}
-                    to={item.path}
-                    className={`px-3 py-2 text-xs xl:text-sm rounded-xl transition-all ${
-                      isActive 
-                        ? 'bg-teal-400/20 text-teal-200 font-bold border border-teal-300/35 shadow-sm' 
-                        : 'text-slate-200 hover:text-white hover:bg-white/10 font-semibold'
-                    }`}
-                  >
-                    {item.label_ar}
-                  </Link>
+                return (
+                  <React.Fragment key={item.id}>
+                    {item.is_external ? (
+                      <a
+                        href={item.path}
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        className={`flex items-center gap-1 px-3 py-2 text-xs xl:text-sm font-semibold rounded-xl transition-all ${
+                          isLight
+                            ? 'text-slate-700 hover:text-navy-900 hover:bg-navy-900/5'
+                            : 'text-slate-200 hover:text-white hover:bg-white/10'
+                        }`}
+                      >
+                        <span>{item.label_ar}</span>
+                        <ExternalLink className={`w-3 h-3 ${isLight ? 'text-medical-600' : 'text-teal-300'}`} />
+                      </a>
+                    ) : (
+                      <Link
+                        to={item.path}
+                        className={`px-3 py-2 text-xs xl:text-sm rounded-xl transition-all ${
+                          isActive 
+                            ? isLight
+                              ? 'bg-navy-900 text-white font-bold shadow-sm'
+                              : 'bg-teal-400/20 text-teal-200 font-bold border border-teal-300/35 shadow-sm'
+                            : isLight
+                              ? 'text-slate-700 hover:text-navy-900 hover:bg-navy-900/5 font-semibold'
+                              : 'text-slate-200 hover:text-white hover:bg-white/10 font-semibold'
+                        }`}
+                      >
+                        {item.label_ar}
+                      </Link>
+                    )}
+                    {item.path === '/news' && renderComingSoonItem(false)}
+                  </React.Fragment>
                 );
               })}
             </nav>
 
             {/* Header Actions (Desktop) */}
-            {user && (
-              <div className="hidden lg:flex items-center gap-2.5">
+            <div className="hidden lg:flex items-center gap-2">
+              {onToggleTheme && (
+                <button
+                  type="button"
+                  onClick={onToggleTheme}
+                  className={`flex items-center gap-1.5 px-3 py-2 rounded-xl text-xs font-bold border transition-all cursor-pointer ${
+                    isLight
+                      ? 'text-navy-900 bg-white/75 hover:bg-white border-slate-200/80 shadow-xs'
+                      : 'text-teal-200 bg-white/10 hover:bg-white/20 border-white/20'
+                  }`}
+                  aria-label={isLight ? 'تفعيل الوضع الليلي' : 'تفعيل الوضع النهاري'}
+                  title={isLight ? 'التبديل إلى الوضع الليلي' : 'التبديل إلى الوضع النهاري'}
+                >
+                  {isLight ? <Moon className="w-3.5 h-3.5 text-navy-800" /> : <Sun className="w-3.5 h-3.5 text-amber-300" />}
+                  <span>{isLight ? 'ليلي' : 'نهاري'}</span>
+                </button>
+              )}
+
+              {user && (
                 <Link 
                   to="/admin/dashboard" 
-                  className="flex items-center gap-1.5 px-3.5 py-2 rounded-xl text-xs font-bold text-white bg-white/12 hover:bg-white/20 border border-white/20 transition-colors"
+                  className={`flex items-center gap-1.5 px-3.5 py-2 rounded-xl text-xs font-bold border transition-colors ${
+                    isLight
+                      ? 'text-navy-900 bg-slate-100 hover:bg-slate-200 border-slate-200'
+                      : 'text-white bg-white/12 hover:bg-white/20 border-white/20'
+                  }`}
                 >
-                  <LayoutDashboard className="w-3.5 h-3.5 text-teal-300" />
+                  <LayoutDashboard className={`w-3.5 h-3.5 ${isLight ? 'text-medical-600' : 'text-teal-300'}`} />
                   <span>لوحة الإدارة</span>
                 </Link>
-              </div>
-            )}
+              )}
+            </div>
 
-            {/* Mobile Menu Toggle Button */}
+            {/* Mobile Controls (Theme Toggle + Menu Button) */}
             <div className="flex items-center gap-2 lg:hidden">
+              {onToggleTheme && (
+                <button
+                  type="button"
+                  onClick={onToggleTheme}
+                  className={`p-2.5 rounded-xl border transition-colors focus:outline-none focus:ring-2 focus:ring-teal-400 ${
+                    isLight
+                      ? 'text-navy-900 bg-white/75 hover:bg-white border-slate-200/80'
+                      : 'text-amber-300 hover:text-amber-200 hover:bg-white/12 border-white/15'
+                  }`}
+                  aria-label={isLight ? 'تفعيل الوضع الليلي' : 'تفعيل الوضع النهاري'}
+                  title={isLight ? 'الوضع الليلي' : 'الوضع النهاري'}
+                >
+                  {isLight ? <Moon className="w-5 h-5" /> : <Sun className="w-5 h-5" />}
+                </button>
+              )}
               <button
                 onClick={() => setIsMobileMenuOpen(!isMobileMenuOpen)}
-                className="p-2.5 rounded-xl text-slate-100 hover:text-white hover:bg-white/12 border border-white/15 transition-colors focus:outline-none focus:ring-2 focus:ring-teal-400"
+                className={`p-2.5 rounded-xl border transition-colors focus:outline-none focus:ring-2 focus:ring-teal-400 ${
+                  isLight
+                    ? 'text-navy-900 hover:bg-navy-900/5 border-slate-200/80'
+                    : 'text-slate-100 hover:text-white hover:bg-white/12 border-white/15'
+                }`}
                 aria-label={isMobileMenuOpen ? 'إغلاق القائمة' : 'فتح القائمة'}
                 aria-expanded={isMobileMenuOpen}
               >
@@ -195,37 +292,48 @@ export const Navbar: React.FC = () => {
                     (item.path !== '/' && location.pathname.startsWith(item.path));
                   const icon = NAV_ICONS[item.path] || <Users className="w-4 h-4" />;
 
-                  return item.is_external ? (
-                    <a
-                      key={item.id}
-                      href={item.path}
-                      target="_blank"
-                      rel="noopener noreferrer"
-                      onClick={() => setIsMobileMenuOpen(false)}
-                      className="flex items-center justify-between px-4 py-3 rounded-2xl text-sm font-bold text-slate-100 hover:bg-white/10 transition-colors border border-transparent hover:border-white/15"
-                    >
-                      <div className="flex items-center gap-3">
-                        <span className="text-teal-300">{icon}</span>
-                        <span>{item.label_ar}</span>
-                      </div>
-                      <ExternalLink className="w-4 h-4 text-slate-300" />
-                    </a>
-                  ) : (
-                    <Link
-                      key={item.id}
-                      to={item.path}
-                      onClick={() => setIsMobileMenuOpen(false)}
-                      className={`flex items-center gap-3 px-4 py-3 rounded-2xl text-sm font-bold transition-all ${
-                        isActive 
-                          ? 'bg-teal-400/20 text-teal-200 border border-teal-300/35 shadow-sm' 
-                          : 'text-slate-100 hover:bg-white/10'
-                      }`}
-                    >
-                      <span className={isActive ? 'text-teal-300' : 'text-slate-300'}>
-                        {icon}
-                      </span>
-                      <span>{item.label_ar}</span>
-                    </Link>
+                  return (
+                    <React.Fragment key={item.id}>
+                      {item.is_external ? (
+                        <a
+                          href={item.path}
+                          target="_blank"
+                          rel="noopener noreferrer"
+                          onClick={() => setIsMobileMenuOpen(false)}
+                          className={`flex items-center justify-between px-4 py-3 rounded-2xl text-sm font-bold transition-colors border border-transparent ${
+                            isLight
+                              ? 'text-slate-700 hover:bg-navy-900/5'
+                              : 'text-slate-100 hover:bg-white/10 hover:border-white/15'
+                          }`}
+                        >
+                          <div className="flex items-center gap-3">
+                            <span className={isLight ? 'text-medical-600' : 'text-teal-300'}>{icon}</span>
+                            <span>{item.label_ar}</span>
+                          </div>
+                          <ExternalLink className="w-4 h-4 text-slate-300" />
+                        </a>
+                      ) : (
+                        <Link
+                          to={item.path}
+                          onClick={() => setIsMobileMenuOpen(false)}
+                          className={`flex items-center gap-3 px-4 py-3 rounded-2xl text-sm font-bold transition-all ${
+                            isActive 
+                              ? isLight
+                                ? 'bg-navy-900 text-white shadow-sm'
+                                : 'bg-teal-400/20 text-teal-200 border border-teal-300/35 shadow-sm'
+                              : isLight
+                                ? 'text-slate-700 hover:bg-navy-900/5'
+                                : 'text-slate-100 hover:bg-white/10'
+                          }`}
+                        >
+                          <span className={isActive ? 'text-teal-300' : isLight ? 'text-slate-500' : 'text-slate-300'}>
+                            {icon}
+                          </span>
+                          <span>{item.label_ar}</span>
+                        </Link>
+                      )}
+                      {item.path === '/news' && renderComingSoonItem(true)}
+                    </React.Fragment>
                   );
                 })}
               </div>

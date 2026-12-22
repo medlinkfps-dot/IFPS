@@ -14,7 +14,13 @@ import {
 import { getSettings, getInitialSettingsSnapshot } from '../../lib/db';
 import { SiteSetting } from '../../types';
 
-export const Footer: React.FC = () => {
+import type { PublicThemeMode } from './PublicLayout';
+
+interface FooterProps {
+  themeMode?: PublicThemeMode;
+}
+
+export const Footer: React.FC<FooterProps> = ({ themeMode = 'dark' }) => {
   const navigate = useNavigate();
   const [settings, setSettings] = useState<Record<string, SiteSetting>>(() => getInitialSettingsSnapshot());
 
@@ -63,7 +69,7 @@ export const Footer: React.FC = () => {
   const instaUrl = rawInsta.startsWith('http') ? rawInsta : `https://instagram.com/${rawInsta}`;
 
   return (
-    <footer className="bg-navy-950/65 backdrop-blur-[40px] backdrop-saturate-150 text-slate-300 pt-14 pb-10 border-t border-white/15">
+    <footer className="bg-navy-950/75 backdrop-blur-lg text-slate-300 pt-14 pb-10 border-t border-white/15">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         
         {/* Main Columns */}
@@ -72,7 +78,7 @@ export const Footer: React.FC = () => {
           {/* Col 1: Society Info (5 cols) */}
           <div className="lg:col-span-5 space-y-4">
             <div className="flex items-center gap-3">
-              <div className="keep-solid-white w-12 h-12 rounded-2xl bg-white p-1.5 flex items-center justify-center shrink-0 shadow-sm">
+              <div className="w-12 h-12 flex items-center justify-center shrink-0">
                 <img 
                   src={logoUrl} 
                   alt={siteName} 
@@ -177,21 +183,21 @@ export const Footer: React.FC = () => {
         </div>
 
         {/* Bottom Credits */}
-        <div className="pt-6 flex flex-col sm:flex-row items-center justify-between gap-3 text-[11px] text-slate-500">
-          <p>
-            © {new Date().getFullYear()} {siteName}. جميع الحقوق{' '}
+        <div dir="rtl" className="pt-6 flex flex-col sm:flex-row items-center justify-between gap-3 text-[11px] text-slate-300">
+          <p dir="rtl" className="text-right">
+            © 2027 {siteName}. جميع الحقوق{' '}
             <span 
               onClick={handleAdminAccess}
-              className="text-inherit hover:text-inherit focus:outline-none cursor-default select-none ml-1"
+              className="text-inherit hover:text-inherit focus:outline-none cursor-default select-none"
               tabIndex={-1}
             >
               محفوظة
             </span>.
           </p>
           <div className="flex items-center gap-4">
-            <Link to="/about" className="hover:text-slate-400">من نحن</Link>
+            <Link to="/about" className="hover:text-white transition-colors">من نحن</Link>
             <span>•</span>
-            <Link to="/contact" className="hover:text-slate-400">اتصل بنا</Link>
+            <Link to="/contact" className="hover:text-white transition-colors">اتصل بنا</Link>
           </div>
         </div>
 

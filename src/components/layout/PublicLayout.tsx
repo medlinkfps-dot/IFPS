@@ -1,33 +1,57 @@
-import React from 'react';
+import React, { useState, useEffect } from 'react';
 import { Outlet } from 'react-router-dom';
 import { Navbar } from './Navbar';
 import { Footer } from './Footer';
 
+export type PublicThemeMode = 'dark' | 'light';
+
 export const PublicLayout: React.FC = () => {
+  const [themeMode, setThemeMode] = useState<PublicThemeMode>(() => {
+    try {
+      const saved = localStorage.getItem('ifps_theme_mode');
+      return saved === 'light' ? 'light' : 'dark';
+    } catch {
+      return 'dark';
+    }
+  });
+
+  useEffect(() => {
+    try {
+      localStorage.setItem('ifps_theme_mode', themeMode);
+    } catch {
+      // ignore storage errors
+    }
+  }, [themeMode]);
+
+  const toggleTheme = () => {
+    setThemeMode((prev) => (prev === 'dark' ? 'light' : 'dark'));
+  };
+
+  const isLight = themeMode === 'light';
+
   return (
-    <div className="royal-glass-theme relative min-h-screen flex flex-col font-arabic text-slate-100 overflow-x-clip">
-      {/* Ambient Caustic Light Orbs refracted behind 40px Liquid Glass */}
-      <div className="fixed inset-0 pointer-events-none overflow-hidden z-0" aria-hidden="true">
-        <div
-          className="animate-orb-slow absolute -top-24 -right-24 w-[460px] h-[460px] rounded-full blur-[90px]"
-          style={{ background: 'rgba(41, 157, 145, 0.42)' }}
-        />
-        <div
-          className="animate-orb-reverse absolute top-1/3 -left-28 w-[520px] h-[520px] rounded-full blur-[100px]"
-          style={{ background: 'rgba(56, 189, 248, 0.32)' }}
-        />
-        <div
-          className="animate-orb-slow absolute bottom-10 right-1/3 w-[380px] h-[380px] rounded-full blur-[95px]"
-          style={{ background: 'rgba(197, 160, 89, 0.20)' }}
-        />
-      </div>
+    <div
+      className={`${
+        isLight ? 'daylight-glass-theme text-slate-800' : 'royal-glass-theme text-slate-100'
+      } relative min-h-screen flex flex-col font-arabic overflow-x-clip transition-colors duration-300`}
+    >
+      {/* Lightweight GPU-cached ambient radial glows (zero filter-blur jank during scroll) */}
+      <div
+        className="fixed inset-0 pointer-events-none z-0"
+        aria-hidden="true"
+        style={{
+          backgroundImage: isLight
+            ? 'radial-gradient(620px circle at 85% 8%, rgba(27, 127, 75, 0.14), transparent 70%), radial-gradient(560px circle at 12% 38%, rgba(214, 40, 57, 0.09), transparent 70%), radial-gradient(520px circle at 65% 85%, rgba(11, 37, 69, 0.08), transparent 70%)'
+            : 'radial-gradient(620px circle at 85% 8%, rgba(27, 127, 75, 0.24), transparent 70%), radial-gradient(560px circle at 12% 38%, rgba(214, 40, 57, 0.15), transparent 70%), radial-gradient(520px circle at 65% 85%, rgba(30, 88, 160, 0.18), transparent 70%)',
+        }}
+      />
 
       <div className="relative z-10 flex flex-col min-h-screen">
-        <Navbar />
+        <Navbar themeMode={themeMode} onToggleTheme={toggleTheme} />
         <main className="flex-grow">
           <Outlet />
         </main>
-        <Footer />
+        <Footer themeMode={themeMode} />
       </div>
     </div>
   );
