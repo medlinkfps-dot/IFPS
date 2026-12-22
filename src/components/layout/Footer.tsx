@@ -63,16 +63,16 @@ export const Footer: React.FC = () => {
   const instaUrl = rawInsta.startsWith('http') ? rawInsta : `https://instagram.com/${rawInsta}`;
 
   return (
-    <footer className="bg-navy-950 text-slate-300 pt-14 pb-10 border-t border-navy-900">
+    <footer className="bg-navy-950/65 backdrop-blur-[40px] backdrop-saturate-150 text-slate-300 pt-14 pb-10 border-t border-white/15">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         
         {/* Main Columns */}
-        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-12 gap-8 lg:gap-12 pb-10 border-b border-navy-900">
+        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-12 gap-8 lg:gap-12 pb-10 border-b border-white/12">
           
           {/* Col 1: Society Info (5 cols) */}
           <div className="lg:col-span-5 space-y-4">
             <div className="flex items-center gap-3">
-              <div className="w-12 h-12 rounded-2xl bg-white p-1.5 flex items-center justify-center shrink-0 shadow-sm">
+              <div className="keep-solid-white w-12 h-12 rounded-2xl bg-white p-1.5 flex items-center justify-center shrink-0 shadow-sm">
                 <img 
                   src={logoUrl} 
                   alt={siteName} 

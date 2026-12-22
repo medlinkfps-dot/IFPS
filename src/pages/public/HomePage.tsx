@@ -77,7 +77,7 @@ export const HomePage: React.FC = () => {
       {/* ========================================================================= */}
       <section className="relative overflow-hidden pt-6 sm:pt-12">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-          <div className="relative rounded-3xl bg-gradient-to-br from-navy-950 via-navy-900 to-navy-950 text-white p-6 sm:p-12 lg:p-16 overflow-hidden border border-navy-800 shadow-xl">
+          <div className="relative rounded-3xl liquid-glass text-white p-6 sm:p-12 lg:p-16 overflow-hidden">
             
             {/* Ambient Background Glows */}
             <div className="absolute top-0 left-1/4 w-80 h-80 bg-medical-500/15 rounded-full blur-3xl pointer-events-none" />
@@ -145,7 +145,7 @@ export const HomePage: React.FC = () => {
 
               {/* Visual Showcase (Emblem & Quick Info Card) */}
               <div className="lg:col-span-5 flex justify-center">
-                <div className="relative w-full max-w-sm bg-white/10 backdrop-blur-xl border border-white/15 rounded-3xl p-6 sm:p-8 text-center shadow-2xl">
+                <div className="relative w-full max-w-sm liquid-glass rounded-3xl p-6 sm:p-8 text-center">
                   
                   {/* Digital Media & Communications Glowing Tag */}
                   <div className="mb-4 inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-medical-500/20 border border-medical-400/50 shadow-[0_0_20px_rgba(45,212,191,0.3)] backdrop-blur-md">
@@ -159,7 +159,7 @@ export const HomePage: React.FC = () => {
                   </div>
 
                   {/* Emblem */}
-                  <div className="w-24 h-24 sm:w-28 sm:h-28 mx-auto mb-4 p-2 bg-white rounded-3xl shadow-lg flex items-center justify-center">
+                  <div className="keep-solid-white w-24 h-24 sm:w-28 sm:h-28 mx-auto mb-4 p-2 bg-white rounded-3xl shadow-lg flex items-center justify-center">
                     <img 
                       src={emblemUrl} 
                       alt={settings['site_name']?.value_ar || 'جمعية أطباء الأسرة العراقية'} 
