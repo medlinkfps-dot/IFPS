@@ -170,7 +170,7 @@ export const Navbar: React.FC<NavbarProps> = ({ themeMode = 'dark', onToggleThem
             {/* Desktop Navigation */}
             <nav className="hidden lg:flex items-center gap-0.5 xl:gap-1" aria-label="القائمة الرئيسية">
               {navItems
-                .filter((item) => item.path !== '/events')
+                .filter((item) => item.path !== '/courses')
                 .map((item) => {
                 const isActive = location.pathname === item.path || 
                   (item.path !== '/' && location.pathname.startsWith(item.path));
@@ -289,7 +289,7 @@ export const Navbar: React.FC<NavbarProps> = ({ themeMode = 'dark', onToggleThem
 
               <div className="grid grid-cols-1 gap-1.5">
                 {navItems
-                  .filter((item) => item.path !== '/events')
+                  .filter((item) => item.path !== '/courses')
                   .map((item) => {
                   const isActive = location.pathname === item.path || 
                     (item.path !== '/' && location.pathname.startsWith(item.path));

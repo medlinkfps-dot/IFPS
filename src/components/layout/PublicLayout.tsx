@@ -21,6 +21,19 @@ export const PublicLayout: React.FC = () => {
     } catch {
       // ignore storage errors
     }
+
+    const bg = themeMode === 'light' ? '#f3f7fa' : '#051124';
+    document.documentElement.style.backgroundColor = bg;
+    document.body.style.backgroundColor = bg;
+    const metaTheme = document.querySelector('meta[name="theme-color"]');
+    if (metaTheme) {
+      metaTheme.setAttribute('content', bg);
+    }
+
+    return () => {
+      document.documentElement.style.backgroundColor = '';
+      document.body.style.backgroundColor = '';
+    };
   }, [themeMode]);
 
   const toggleTheme = () => {
