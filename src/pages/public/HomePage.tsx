@@ -95,9 +95,9 @@ export const HomePage: React.FC = () => {
                 </div>
 
                 {/* Primary Headline in Cairo */}
-                <h1 className="text-2xl sm:text-4xl lg:text-5xl font-black text-white leading-tight tracking-normal">
+                <h1 className="text-2xl sm:text-4xl lg:text-5xl font-black text-white leading-[1.6] sm:leading-[1.52] tracking-normal">
                   صحة المجتمع تبدأ من <br className="hidden sm:inline" />
-                  <span className="hero-accent-text text-transparent bg-clip-text bg-gradient-to-l from-medical-300 via-medical-400 to-teal-200">
+                  <span className="inline-block sm:mt-1 hero-accent-text text-transparent bg-clip-text bg-gradient-to-l from-medical-300 via-medical-400 to-teal-200">
                     <span className="hero-family-glow">طبيب الأُسرة</span> الموثوق
                   </span>
                 </h1>

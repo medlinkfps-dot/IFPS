@@ -169,7 +169,9 @@ export const Navbar: React.FC<NavbarProps> = ({ themeMode = 'dark', onToggleThem
 
             {/* Desktop Navigation */}
             <nav className="hidden lg:flex items-center gap-0.5 xl:gap-1" aria-label="القائمة الرئيسية">
-              {navItems.map((item) => {
+              {navItems
+                .filter((item) => item.path !== '/events')
+                .map((item) => {
                 const isActive = location.pathname === item.path || 
                   (item.path !== '/' && location.pathname.startsWith(item.path));
                 
@@ -217,16 +219,15 @@ export const Navbar: React.FC<NavbarProps> = ({ themeMode = 'dark', onToggleThem
                 <button
                   type="button"
                   onClick={onToggleTheme}
-                  className={`flex items-center gap-1.5 px-3 py-2 rounded-xl text-xs font-bold border transition-all cursor-pointer ${
+                  className={`p-2.5 rounded-xl border transition-all cursor-pointer ${
                     isLight
                       ? 'text-navy-900 bg-white/75 hover:bg-white border-slate-200/80 shadow-xs'
-                      : 'text-teal-200 bg-white/10 hover:bg-white/20 border-white/20'
+                      : 'text-amber-300 bg-white/10 hover:bg-white/20 border-white/20'
                   }`}
                   aria-label={isLight ? 'تفعيل الوضع الليلي' : 'تفعيل الوضع النهاري'}
                   title={isLight ? 'التبديل إلى الوضع الليلي' : 'التبديل إلى الوضع النهاري'}
                 >
-                  {isLight ? <Moon className="w-3.5 h-3.5 text-navy-800" /> : <Sun className="w-3.5 h-3.5 text-amber-300" />}
-                  <span>{isLight ? 'ليلي' : 'نهاري'}</span>
+                  {isLight ? <Moon className="w-4 h-4 text-navy-800" /> : <Sun className="w-4 h-4 text-amber-300" />}
                 </button>
               )}
 
@@ -287,7 +288,9 @@ export const Navbar: React.FC<NavbarProps> = ({ themeMode = 'dark', onToggleThem
               </div>
 
               <div className="grid grid-cols-1 gap-1.5">
-                {navItems.map((item) => {
+                {navItems
+                  .filter((item) => item.path !== '/events')
+                  .map((item) => {
                   const isActive = location.pathname === item.path || 
                     (item.path !== '/' && location.pathname.startsWith(item.path));
                   const icon = NAV_ICONS[item.path] || <Users className="w-4 h-4" />;

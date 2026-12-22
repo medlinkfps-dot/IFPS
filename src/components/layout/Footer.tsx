@@ -136,14 +136,6 @@ export const Footer: React.FC<FooterProps> = ({ themeMode = 'dark' }) => {
             </h4>
 
             <div className="space-y-2 text-xs">
-              <Link 
-                to="/documents" 
-                className="flex items-center justify-between p-2.5 rounded-xl bg-white/5 hover:bg-white/10 text-white transition-colors border border-white/5"
-              >
-                <span>مكتبة الوثائق وتحميل الملفات (PDF)</span>
-                <FileDown className="w-3.5 h-3.5 text-medical-400" />
-              </Link>
-
               <div className="flex items-center gap-2 text-slate-400 pt-1">
                 <Mail className="w-3.5 h-3.5 text-medical-400 shrink-0" />
                 <a href={`mailto:${email}`} className="hover:text-white transition-colors">
