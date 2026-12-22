@@ -69,7 +69,7 @@ export const Footer: React.FC<FooterProps> = ({ themeMode = 'dark' }) => {
   const instaUrl = rawInsta.startsWith('http') ? rawInsta : `https://instagram.com/${rawInsta}`;
 
   return (
-    <footer className="bg-navy-950/75 backdrop-blur-lg text-slate-300 pt-14 pb-10 border-t border-white/15">
+    <footer className="bg-navy-950/45 backdrop-blur-md text-slate-300 pt-14 pb-10 border-t border-white/10">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         
         {/* Main Columns */}

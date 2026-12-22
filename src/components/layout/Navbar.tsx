@@ -106,7 +106,7 @@ export const Navbar: React.FC<NavbarProps> = ({ themeMode = 'dark', onToggleThem
           ? `flex items-center justify-between px-4 py-3 rounded-2xl text-sm font-bold cursor-not-allowed opacity-75 ${
               isLight ? 'text-slate-500 bg-slate-100/60' : 'text-slate-300 bg-white/5'
             }`
-          : `inline-flex items-center gap-1.5 px-2.5 py-2 text-xs xl:text-sm font-semibold rounded-xl cursor-not-allowed opacity-80 select-none ${
+          : `inline-flex items-center gap-1 px-2 xl:px-2.5 py-2 text-xs xl:text-[13px] font-semibold whitespace-nowrap border border-transparent rounded-xl cursor-not-allowed opacity-80 select-none shrink-0 ${
               isLight ? 'text-slate-500' : 'text-slate-300'
             }`
       }
@@ -133,24 +133,24 @@ export const Navbar: React.FC<NavbarProps> = ({ themeMode = 'dark', onToggleThem
   );
 
   return (
-    <header className="sticky top-0 sm:top-3 z-50 transition-all duration-300 sm:px-4 lg:px-6">
+    <header className="sticky top-0 pt-0 sm:pt-3 z-50 sm:px-4 lg:px-6">
       <div
-        className={`max-w-7xl mx-auto transition-all duration-300 sm:rounded-3xl border-b sm:border ${
+        className={`max-w-7xl mx-auto transition-shadow duration-300 sm:rounded-3xl border-b sm:border ${
           isScrolled || isMobileMenuOpen
             ? 'liquid-glass-nav shadow-2xl border-white/25'
             : 'liquid-glass-nav border-white/18'
         }`}
       >
-        <div className="px-4 sm:px-6 py-3 sm:py-3.5">
-          <div className="flex items-center justify-between">
+        <div className="px-3 sm:px-5 py-2.5 sm:py-3">
+          <div className="flex items-center justify-between gap-2">
             
             {/* Official Brand / Logo */}
             <Link 
               to="/" 
-              className="flex items-center gap-3 group focus:outline-none focus:ring-2 focus:ring-teal-400 rounded-2xl p-1 -m-1"
+              className="flex items-center gap-2.5 group focus:outline-none focus:ring-2 focus:ring-teal-400 rounded-2xl p-1 -m-1 shrink-0"
               aria-label={`الرئيسية - ${siteName}`}
             >
-              <div className="relative w-11 h-11 sm:w-12 sm:h-12 shrink-0 flex items-center justify-center transition-transform duration-300 group-hover:scale-105">
+              <div className="relative w-10 h-10 sm:w-11 sm:h-11 shrink-0 flex items-center justify-center transition-transform duration-300 group-hover:scale-105">
                 <img 
                   src={logoUrl} 
                   alt={siteName} 
@@ -158,17 +158,17 @@ export const Navbar: React.FC<NavbarProps> = ({ themeMode = 'dark', onToggleThem
                 />
               </div>
               <div className="flex flex-col">
-                <span className={`font-extrabold text-sm sm:text-base leading-tight tracking-tight ${isLight ? 'text-navy-900' : 'text-white'}`}>
+                <span className={`font-extrabold text-sm sm:text-[15px] leading-tight tracking-tight whitespace-nowrap ${isLight ? 'text-navy-900' : 'text-white'}`}>
                   {siteName}
                 </span>
-                <span className={`text-[10px] sm:text-[11px] font-sans tracking-wide font-medium ${isLight ? 'text-medical-700' : 'text-teal-200/85'}`}>
+                <span className={`text-[10px] font-sans tracking-wide font-medium whitespace-nowrap ${isLight ? 'text-medical-700' : 'text-teal-200/85'}`}>
                   {siteNameEn}
                 </span>
               </div>
             </Link>
 
             {/* Desktop Navigation */}
-            <nav className="hidden lg:flex items-center gap-1 xl:gap-1.5" aria-label="القائمة الرئيسية">
+            <nav className="hidden lg:flex items-center gap-0.5 xl:gap-1" aria-label="القائمة الرئيسية">
               {navItems.map((item) => {
                 const isActive = location.pathname === item.path || 
                   (item.path !== '/' && location.pathname.startsWith(item.path));
@@ -180,7 +180,7 @@ export const Navbar: React.FC<NavbarProps> = ({ themeMode = 'dark', onToggleThem
                         href={item.path}
                         target="_blank"
                         rel="noopener noreferrer"
-                        className={`flex items-center gap-1 px-3 py-2 text-xs xl:text-sm font-semibold rounded-xl transition-all ${
+                        className={`flex items-center gap-1 px-2.5 xl:px-3 py-2 text-xs xl:text-[13px] font-semibold whitespace-nowrap border border-transparent rounded-xl transition-colors ${
                           isLight
                             ? 'text-slate-700 hover:text-navy-900 hover:bg-navy-900/5'
                             : 'text-slate-200 hover:text-white hover:bg-white/10'
@@ -192,14 +192,14 @@ export const Navbar: React.FC<NavbarProps> = ({ themeMode = 'dark', onToggleThem
                     ) : (
                       <Link
                         to={item.path}
-                        className={`px-3 py-2 text-xs xl:text-sm rounded-xl transition-all ${
+                        className={`px-2.5 xl:px-3 py-2 text-xs xl:text-[13px] font-semibold whitespace-nowrap border rounded-xl transition-colors ${
                           isActive 
                             ? isLight
-                              ? 'bg-navy-900 text-white font-bold shadow-sm'
-                              : 'bg-teal-400/20 text-teal-200 font-bold border border-teal-300/35 shadow-sm'
+                              ? 'bg-navy-900 text-white border-navy-900 shadow-sm'
+                              : 'bg-teal-400/20 text-teal-200 border-teal-300/35 shadow-sm'
                             : isLight
-                              ? 'text-slate-700 hover:text-navy-900 hover:bg-navy-900/5 font-semibold'
-                              : 'text-slate-200 hover:text-white hover:bg-white/10 font-semibold'
+                              ? 'text-slate-700 border-transparent hover:text-navy-900 hover:bg-navy-900/5'
+                              : 'text-slate-200 border-transparent hover:text-white hover:bg-white/10'
                         }`}
                       >
                         {item.label_ar}
